@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mata Bruxa - Halloween</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      cursor: none; /* esconde o cursor normal */
+    }
+
+    /* Fundo - você vai trocar a URL abaixo */
+    body {
+      background-image: url('https://img.pikbest.com/best/video_preview_img/2310/9349178-6523e64aca832.jpg!w700wp');
+    }
+
+    #menu {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    #broom {
+      position: absolute;
+      width: 80px;
+      pointer-events: none; /* a vassoura não bloqueia cliques */
+    }
+
+    .witch {
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu inicial -->
+  <div id="menu">
+    <label for="nivel">Selecione o nível:</label>
+    <select id="nivel">
+      <option value="facil">Fácil</option>
+      <option value="medio">Médio</option>
+      <option value="dificil">Difícil</option>
+    </select>
+    <br>
+    <button onclick="iniciarJogo()">Iniciar Jogo</button>
+  </div>
+
+  <!-- Vassoura (substitui o mouse) -->
+  <img id="broom" src="https://png.pngtree.com/png-clipart/20231001/original/pngtree-halloween-pumpkin-illustration-vector-png-image_13218553.png">
+
+  <script>
+    let nivel = "facil";
+    let tempoCriacao = 2000; // padrão
+    let tamanho = 100;
+
+    // Muda a vassoura conforme o mouse
+    const broom = document.getElementById("broom");
+    document.addEventListener("mousemove", function(e) {
+      broom.style.left = (e.pageX - 40) + "px";
+      broom.style.top = (e.pageY - 40) + "px";
+    });
+
+    function iniciarJogo() {
+      // pega o nível escolhido
+      nivel = document.getElementById("nivel").value;
+
+      if (nivel === "facil") {
+        tempoCriacao = 2000;
+        tamanho = 120;
+      } else if (nivel === "medio") {
+        tempoCriacao = 1200;
+        tamanho = 90;
+      } else if (nivel === "dificil") {
+        tempoCriacao = 700;
+        tamanho = 60;
+      }
+
+      document.getElementById("menu").style.display = "none";
+
+      // começa a gerar bruxas
+      setInterval(criarBruxa, tempoCriacao);
+    }
+
+    function criarBruxa() {
+      const witch = document.createElement("img");
+      witch.src = "https://png.pngtree.com/png-vector/20240628/ourmid/pngtree-female-bat-illustration-in-style-of-hotel-transylvania-png-image_12721627.png";
+      witch.className = "witch";
+      witch.style.width = tamanho + "px";
+
+      // posição aleatória
+      const posX = Math.random() * (window.innerWidth - tamanho);
+      const posY = Math.random() * (window.innerHeight - tamanho);
+      witch.style.left = posX + "px";
+      witch.style.top = posY + "px";
+
+      // quando clicar na bruxa, remove
+      witch.onclick = function() {
+        this.remove();
+      };
+
+      document.body.appendChild(witch);
+
+      // desaparece sozinho depois de um tempo
+      setTimeout(() => {
+        if (witch.parentElement) witch.remove();
+      }, tempoCriacao);
+    }
+</script>
+  <script>
+    <div id="pontuacao" style="
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 24px;
+  color: orange;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+">Pontuação: 0</div>
+  </script>
+</body>
+
+</html>
